@@ -8,7 +8,7 @@ import {
   type Difficulty,
   FONT_FAMILY,
 } from '../constants';
-import { type BestScore, formatTime } from '../utils';
+import { type BestScore, formatTime, hasTouch } from '../utils';
 import { Button } from './Button';
 
 export interface HudHandle {
@@ -99,7 +99,11 @@ export function Hud({
         <Text
           x={0}
           y={58}
-          text="Tap or click a tile beside a gap, or use arrow keys / WASD"
+          text={
+            hasTouch()
+              ? 'Tap a tile beside the gap and complete the puzzle'
+              : 'Click a tile beside the gap, or use arrow keys / WASD'
+          }
           style={{ ...TEXT_STYLE, fontSize: 17, color: COLOR.MUTED }}
           originX={0.5}
           originY={0}
