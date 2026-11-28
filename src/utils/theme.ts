@@ -1,31 +1,17 @@
 import { COLOR_DARK, COLOR_LIGHT } from '../constants';
 import type { ColorMap, Theme } from '../types';
-import { STORAGE_KEY } from './storage';
+import { loadJson, saveJson, STORAGE_KEY } from './storage';
 
 function readStoredTheme(): Theme | null {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+  const parsed = loadJson(STORAGE_KEY) as Record<string, unknown> | null;
 
-    if (raw === null) {
-      return null;
-    }
-
-    const parsed = JSON.parse(raw) as unknown;
-
-    if (
-      typeof parsed === 'object' &&
-      parsed !== null &&
-      !Array.isArray(parsed)
-    ) {
-      const theme = (parsed as Record<string, unknown>).theme;
-
-      return theme === 'dark' || theme === 'light' ? theme : null;
-    }
-  } catch {
+  if (!parsed) {
     return null;
   }
 
-  return null;
+  const theme = parsed.theme;
+
+  return theme === 'dark' || theme === 'light' ? theme : null;
 }
 
 export function loadTheme(): Theme {
@@ -35,30 +21,9 @@ export function loadTheme(): Theme {
 }
 
 export function saveTheme(theme: Theme): void {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY);
-    let existing: Record<string, unknown> = {};
-
-    if (raw !== null) {
-      try {
-        const parsed = JSON.parse(raw) as unknown;
-
-        if (
-          typeof parsed === 'object' &&
-          parsed !== null &&
-          !Array.isArray(parsed)
-        ) {
-          existing = parsed as Record<string, unknown>;
-        }
-      } catch {
-        existing = {};
-      }
-    }
-
-    localStorage.setItem(STORAGE_KEY, JSON.stringify({ ...existing, theme }));
-  } catch {
-    // Storage can be unavailable in private browsing or when the quota is full.
-  }
+  const existing =
+    (loadJson(STORAGE_KEY) as Record<string, unknown> | null) ?? {};
+  saveJson(STORAGE_KEY, { ...existing, theme });
 }
 
 export function getSystemTheme(): Theme {
