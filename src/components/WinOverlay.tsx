@@ -1,7 +1,7 @@
 import { Container, Rectangle, Text, useState } from 'phaser-jsx';
 
-import { COLOR, FONT_FAMILY } from '../constants';
-import { type BestScore, formatTime } from '../utils';
+import { FONT_FAMILY } from '../constants';
+import { type BestScore, formatTime, getColors } from '../utils';
 import { Button } from './Button';
 
 export interface WinStats {
@@ -34,6 +34,7 @@ export function WinOverlay({
 }: WinOverlayProps) {
   const [stats, setStats] = useState<WinStats | null>(null);
   const [layout, setLayout] = useState({ width, height });
+  const colors = getColors();
 
   const centerX = layout.width / 2;
   const centerY = layout.height / 2;
@@ -65,7 +66,7 @@ export function WinOverlay({
         y={0}
         width={layout.width}
         height={layout.height}
-        fillColor={COLOR.OVERLAY}
+        fillColor={colors.OVERLAY}
         fillAlpha={0.65}
         originX={0.5}
         originY={0.5}
@@ -76,13 +77,13 @@ export function WinOverlay({
         y={0}
         width={450}
         height={250}
-        fillColor={COLOR.PANEL}
+        fillColor={colors.PANEL}
         fillAlpha={0.98}
         originX={0.5}
         originY={0.5}
         isStroked={false}
         lineWidth={1}
-        strokeColor={COLOR.PANEL_BORDER}
+        strokeColor={colors.PANEL_BORDER}
         strokeAlpha={0.8}
       />
 
@@ -94,7 +95,7 @@ export function WinOverlay({
           fontFamily: FONT_FAMILY,
           fontSize: 44,
           fontStyle: 'bold',
-          color: COLOR.ACCENT,
+          color: colors.ACCENT,
         }}
         originX={0.5}
       />
@@ -103,7 +104,7 @@ export function WinOverlay({
         x={0}
         y={-16}
         text={`Time ${formatTime(stats.elapsed)} · ${String(stats.moves)} moves`}
-        style={{ fontFamily: FONT_FAMILY, fontSize: 20, color: COLOR.TEXT }}
+        style={{ fontFamily: FONT_FAMILY, fontSize: 20, color: colors.TEXT }}
         originX={0.5}
       />
 
@@ -114,7 +115,7 @@ export function WinOverlay({
         style={{
           fontFamily: FONT_FAMILY,
           fontSize: 17,
-          color: stats.isNewBest ? COLOR.ACCENT : COLOR.MUTED,
+          color: stats.isNewBest ? colors.ACCENT : colors.MUTED,
         }}
         originX={0.5}
       />

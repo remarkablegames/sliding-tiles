@@ -1,29 +1,111 @@
 import Phaser from 'phaser';
-import { render } from 'phaser-jsx';
+import { Fragment, render, useState } from 'phaser-jsx';
 import { click, open, select, success } from 'websfx';
 
 import {
   Hud,
   type HudHandle,
   SoundToggle,
+  ThemeToggle,
   WinOverlay,
   type WinOverlayHandle,
 } from '../components';
-import { DEFAULT_DIFFICULTY, type Difficulty, KEY, LAYOUT } from '../constants';
+import {
+  DEFAULT_DIFFICULTY,
+  type Difficulty,
+  KEY,
+  LAYOUT,
+  type Theme,
+} from '../constants';
 import { PuzzleBoard } from '../gameobjects';
 import {
   type BestScore,
   type BestScores,
   configureSound,
   createSeed,
+  getColors,
   getPicsumUrl,
   getPuzzleTextureKey,
   isBetterScore,
   loadBestScores,
   loadSoundConfig,
+  loadTheme,
   saveBestScores,
+  saveTheme,
   searchParams,
 } from '../utils';
+
+function GameUI({
+  theme,
+  onThemeChange,
+  onHudReady,
+  onOverlayReady,
+  onNewGame,
+  onNewImage,
+  onSelectDifficulty,
+  onHint,
+  onPlayAgain,
+  width,
+  boardX,
+  boardY,
+  boardSize,
+  height,
+}: {
+  theme: Theme;
+  onThemeChange: (theme: Theme) => void;
+  onHudReady: (handle: HudHandle) => void;
+  onOverlayReady: (handle: WinOverlayHandle) => void;
+  onNewGame: () => void;
+  onNewImage: () => void;
+  onSelectDifficulty: (size: Difficulty) => void;
+  onHint: () => void;
+  onPlayAgain: () => void;
+  width: number;
+  boardX: number;
+  boardY: number;
+  boardSize: number;
+  height: number;
+}) {
+  const [currentTheme, setCurrentTheme] = useState<Theme>(theme);
+
+  const handleThemeChange = (next: Theme): void => {
+    saveTheme(next);
+    setCurrentTheme(next);
+    onThemeChange(next);
+  };
+
+  return (
+    <Fragment>
+      <Hud
+        onReady={onHudReady}
+        onNewGame={onNewGame}
+        onNewImage={onNewImage}
+        onSelectDifficulty={onSelectDifficulty}
+        onHint={onHint}
+        width={width}
+        boardX={boardX}
+        boardY={boardY}
+        boardSize={boardSize}
+      />
+
+      <SoundToggle />
+
+      <ThemeToggle
+        width={width}
+        theme={currentTheme}
+        onThemeChange={handleThemeChange}
+      />
+
+      <WinOverlay
+        onReady={onOverlayReady}
+        onPlayAgain={onPlayAgain}
+        onNewImage={onNewImage}
+        width={width}
+        height={height}
+      />
+    </Fragment>
+  );
+}
 
 export class Game extends Phaser.Scene {
   private board?: PuzzleBoard;
@@ -36,6 +118,7 @@ export class Game extends Phaser.Scene {
   private startedAt: number | null = null;
   private seed = '';
   private textureKey = '';
+  private theme: Theme = 'dark';
   private loading = false;
 
   constructor() {
@@ -59,10 +142,19 @@ export class Game extends Phaser.Scene {
         : createSeed();
     this.textureKey = getPuzzleTextureKey(this.seed);
 
+    const theme = loadTheme();
+    this.theme = theme;
+    this.applyTheme(theme);
+
     render(
-      <Hud
-        onReady={(handle) => {
+      <GameUI
+        theme={theme}
+        onThemeChange={this.handleThemeChange}
+        onHudReady={(handle) => {
           this.hud = handle;
+        }}
+        onOverlayReady={(handle) => {
+          this.overlay = handle;
         }}
         onNewGame={() => {
           this.startNewGame();
@@ -77,32 +169,17 @@ export class Game extends Phaser.Scene {
           click();
           this.board?.toggleHint();
         }}
+        onPlayAgain={() => {
+          this.startNewGame();
+        }}
         width={this.scale.width}
         boardX={LAYOUT.BOARD.X}
         boardY={LAYOUT.BOARD.Y}
         boardSize={LAYOUT.BOARD.SIZE}
-      />,
-      this,
-    );
-
-    render(
-      <WinOverlay
-        onReady={(handle) => {
-          this.overlay = handle;
-        }}
-        onPlayAgain={() => {
-          this.startNewGame();
-        }}
-        onNewImage={() => {
-          this.loadNewImage();
-        }}
-        width={this.scale.width}
         height={this.scale.height}
       />,
       this,
     );
-
-    render(<SoundToggle x={16} y={16} />, this);
 
     this.hud.setDifficulty(this.difficulty);
     this.hud.setBest(this.bestScores[this.difficulty] ?? null);
@@ -132,6 +209,19 @@ export class Game extends Phaser.Scene {
     }
   }
 
+  private applyTheme(theme: Theme): void {
+    const colors = getColors(theme);
+
+    document.body.style.backgroundColor = colors.BACKGROUND;
+    this.cameras.main.setBackgroundColor(colors.BACKGROUND);
+  }
+
+  private handleThemeChange = (next: Theme): void => {
+    this.theme = next;
+    this.applyTheme(next);
+    this.board?.applyTheme(next);
+  };
+
   private createBoard(): void {
     this.board?.destroy();
     this.board = undefined;
@@ -143,6 +233,7 @@ export class Game extends Phaser.Scene {
       this.textureKey,
       this.handleMove,
       this.handleSolve,
+      this.theme,
     );
 
     this.hud.setStatus('');

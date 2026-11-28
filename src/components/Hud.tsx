@@ -2,13 +2,12 @@ import { Container, Fragment, Text, useState } from 'phaser-jsx';
 import type { Dispatch, SetStateAction } from 'react';
 
 import {
-  COLOR,
   DEFAULT_DIFFICULTY,
   DIFFICULTIES,
   type Difficulty,
   FONT_FAMILY,
 } from '../constants';
-import { type BestScore, formatTime, hasTouch } from '../utils';
+import { type BestScore, formatTime, getColors, hasTouch } from '../utils';
 import { Button } from './Button';
 
 export interface HudHandle {
@@ -39,7 +38,6 @@ interface HudProps {
 
 const TEXT_STYLE = {
   fontFamily: FONT_FAMILY,
-  color: COLOR.TEXT,
   padding: { bottom: 4 },
 };
 
@@ -63,6 +61,7 @@ export function Hud({
   const [difficulty, setDifficulty] = useState<Difficulty>(DEFAULT_DIFFICULTY);
   const [status, setStatus] = useState('');
   const [layout, setLayout] = useState({ width, boardX, boardY, boardSize });
+  const colors = getColors();
 
   onReady({
     setMoves,
@@ -91,7 +90,12 @@ export function Hud({
           x={0}
           y={0}
           text="Sliding Tiles"
-          style={{ ...TEXT_STYLE, fontSize: 40, fontStyle: 'bold' }}
+          style={{
+            ...TEXT_STYLE,
+            fontSize: 40,
+            fontStyle: 'bold',
+            color: colors.TEXT,
+          }}
           originX={0.5}
           originY={0}
         />
@@ -104,7 +108,7 @@ export function Hud({
               ? 'Tap a tile beside the gap and complete the puzzle'
               : 'Click a tile beside the gap, or use arrow keys / WASD'
           }
-          style={{ ...TEXT_STYLE, fontSize: 17, color: COLOR.MUTED }}
+          style={{ ...TEXT_STYLE, fontSize: 17, color: colors.MUTED }}
           originX={0.5}
           originY={0}
         />
@@ -117,7 +121,7 @@ export function Hud({
             `Time: ${formatTime(elapsed)}`,
             bestText,
           ].join('   |   ')}
-          style={{ ...TEXT_STYLE, fontSize: 19 }}
+          style={{ ...TEXT_STYLE, fontSize: 19, color: colors.TEXT }}
           originX={0.5}
           originY={0}
         />
@@ -127,7 +131,7 @@ export function Hud({
             x={0}
             y={120}
             text={status}
-            style={{ ...TEXT_STYLE, fontSize: 16, color: COLOR.MUTED }}
+            style={{ ...TEXT_STYLE, fontSize: 16, color: colors.MUTED }}
             originX={0.5}
             originY={0}
           />

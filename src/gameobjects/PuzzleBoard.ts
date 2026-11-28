@@ -1,6 +1,13 @@
 import Phaser from 'phaser';
 
-import { COLOR, type Difficulty, HINT, LAYOUT, PUZZLE } from '../constants';
+import {
+  type Difficulty,
+  HINT,
+  LAYOUT,
+  PUZZLE,
+  type Theme,
+} from '../constants';
+import { getColors } from '../utils/theme';
 import { Tile } from './Tile';
 
 const PREVIEW_FRAME = 'preview';
@@ -37,6 +44,7 @@ export class PuzzleBoard {
   private locked = false;
   private animating = false;
   private hintVisible = false;
+  private colors: ReturnType<typeof getColors>;
 
   constructor(
     scene: Phaser.Scene,
@@ -44,12 +52,14 @@ export class PuzzleBoard {
     textureKey: string,
     onMove: () => void,
     onSolve: () => void,
+    theme: Theme,
   ) {
     this.scene = scene;
     this.size = size;
     this.textureKey = textureKey;
     this.onMove = onMove;
     this.onSolve = onSolve;
+    this.colors = getColors(theme);
     this.blankValue = size * size - 1;
     this.cellSize = LAYOUT.BOARD.SIZE / size;
     this.tileSize = this.cellSize - PUZZLE.GAP;
@@ -63,10 +73,10 @@ export class PuzzleBoard {
         this.boardY,
         LAYOUT.BOARD.SIZE,
         LAYOUT.BOARD.SIZE,
-        COLOR.BOARD,
+        this.colors.BOARD,
       )
       .setOrigin(0)
-      .setStrokeStyle(1, COLOR.BOARD_BORDER, 0.7);
+      .setStrokeStyle(1, this.colors.BOARD_BORDER, 0.7);
 
     this.ensureFrames();
     this.createTiles();
@@ -107,6 +117,12 @@ export class PuzzleBoard {
       this.cancelAnimations();
       this.clearHint();
     }
+  }
+
+  applyTheme(theme: Theme): void {
+    this.colors = getColors(theme);
+    this.background.setFillStyle(this.colors.BOARD);
+    this.background.setStrokeStyle(1, this.colors.BOARD_BORDER, 0.7);
   }
 
   isSolved(): boolean {

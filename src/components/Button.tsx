@@ -1,7 +1,8 @@
 import { Text, useState } from 'phaser-jsx';
 import { hover } from 'websfx';
 
-import { COLOR, FONT_FAMILY } from '../constants';
+import { FONT_FAMILY } from '../constants';
+import { getColors } from '../utils';
 
 interface ButtonProps {
   children: string;
@@ -25,20 +26,21 @@ export function Button({
   originY,
 }: ButtonProps) {
   const [hovered, setHovered] = useState(false);
+  const colors = getColors();
 
   const isPrimary = active || variant === 'primary';
   const backgroundColor =
     hovered && !isPrimary
-      ? COLOR.BUTTON_HOVER_BG
+      ? colors.BUTTON_HOVER_BG
       : isPrimary
-        ? COLOR.ACCENT
-        : COLOR.BUTTON_BG;
+        ? colors.ACCENT
+        : colors.BUTTON_BG;
   const color =
     hovered && !isPrimary
-      ? COLOR.BUTTON_HOVER_TEXT
+      ? colors.BUTTON_HOVER_TEXT
       : isPrimary
-        ? COLOR.BUTTON_ACTIVE_TEXT
-        : COLOR.TEXT;
+        ? colors.BUTTON_ACTIVE_TEXT
+        : colors.TEXT;
 
   return (
     <Text

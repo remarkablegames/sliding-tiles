@@ -1,29 +1,30 @@
 import { Text, useState } from 'phaser-jsx';
 
-import { COLOR, FONT_FAMILY } from '../constants';
-import { configureSound, loadSoundConfig } from '../utils';
+import { FONT_FAMILY } from '../constants';
+import { configureSound, getColors, loadSoundConfig } from '../utils';
 
-export function SoundToggle({ x, y }: { x?: number; y?: number }) {
+export function SoundToggle() {
   const { enabled } = loadSoundConfig();
   const [soundEnabled, setSoundEnabled] = useState(enabled);
-
-  const toggle = () => {
-    const next = configureSound({ enabled: !soundEnabled });
-    setSoundEnabled(next.enabled);
-  };
+  const colors = getColors();
 
   return (
     <Text
-      x={x}
-      y={y}
+      x={16}
+      y={16}
+      originX={0}
+      originY={0}
       text={soundEnabled ? '🔊' : '🔇'}
       style={{
         fontFamily: FONT_FAMILY,
         fontSize: 20,
-        color: COLOR.TEXT,
+        color: colors.TEXT,
       }}
       input={{ useHandCursor: true }}
-      onPointerDown={toggle}
+      onPointerDown={() => {
+        const next = configureSound({ enabled: !soundEnabled });
+        setSoundEnabled(next.enabled);
+      }}
     />
   );
 }

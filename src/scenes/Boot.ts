@@ -1,12 +1,13 @@
 import Phaser from 'phaser';
 
-import { COLOR, FONT_FAMILY, KEY } from '../constants';
+import { FONT_FAMILY, KEY } from '../constants';
 import {
   createSeed,
   getPicsumUrl,
   getPuzzleTextureKey,
   isMobile,
 } from '../utils';
+import { getColors } from '../utils/theme';
 
 export class Boot extends Phaser.Scene {
   constructor() {
@@ -22,7 +23,7 @@ export class Boot extends Phaser.Scene {
         {
           fontFamily: FONT_FAMILY,
           fontSize: 24,
-          color: COLOR.MUTED,
+          color: getColors().MUTED,
           padding: { bottom: 4 },
         },
       )

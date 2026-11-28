@@ -1,7 +1,13 @@
 import Phaser from 'phaser';
 
-import { COLOR, LAYOUT } from './constants';
+import { LAYOUT } from './constants';
 import * as scenes from './scenes';
+import { getColors, loadTheme } from './utils/theme';
+
+const theme = loadTheme();
+const colors = getColors(theme);
+
+document.body.style.backgroundColor = colors.BACKGROUND;
 
 new Phaser.Game({
   width: LAYOUT.WIDTH,
@@ -14,7 +20,7 @@ new Phaser.Game({
     ...Object.values(scenes).filter((scene) => scene !== scenes.Boot),
   ],
   disableContextMenu: import.meta.env.PROD,
-  backgroundColor: COLOR.BACKGROUND,
+  backgroundColor: colors.BACKGROUND,
   roundPixels: true,
   scale: {
     mode: Phaser.Scale.FIT,
