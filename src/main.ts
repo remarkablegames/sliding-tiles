@@ -17,7 +17,6 @@ new Phaser.Game({
   backgroundColor: COLOR.BACKGROUND,
   roundPixels: true,
   scale: {
-    mode: Phaser.Scale.RESIZE,
-    autoCenter: Phaser.Scale.CENTER_BOTH,
+    mode: Phaser.Scale.FIT,
   },
 });

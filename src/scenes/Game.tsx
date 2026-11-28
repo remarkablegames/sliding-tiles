@@ -116,15 +116,11 @@ export class Game extends Phaser.Scene {
       },
     });
 
-    this.scale.on(Phaser.Scale.Events.RESIZE, this.handleResize, this);
-
     if (this.textures.exists(this.textureKey)) {
       this.createBoard();
     } else {
       this.hud.setStatus("⚠️ Couldn't load a puzzle. Try again.");
     }
-
-    this.resizeUI();
 
     if (searchParams.has('win')) {
       this.overlay.show({
@@ -134,22 +130,6 @@ export class Game extends Phaser.Scene {
         isNewBest: false,
       });
     }
-  }
-
-  private handleResize = (gameSize: Phaser.Structs.Size): void => {
-    const { width, height } = gameSize;
-
-    this.board?.resize(width, height);
-    this.resizeUI();
-  };
-
-  private resizeUI(): void {
-    const { width, height } = this.scale;
-    const boardX = width / 2 - LAYOUT.BOARD.SIZE / 2;
-    const boardY = height / 2 - LAYOUT.BOARD.SIZE / 2;
-
-    this.hud.resize(width, boardX, boardY, LAYOUT.BOARD.SIZE);
-    this.overlay.resize(width, height);
   }
 
   private createBoard(): void {

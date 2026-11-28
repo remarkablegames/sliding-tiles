@@ -99,7 +99,7 @@ export function Hud({
         <Text
           x={0}
           y={58}
-          text="Click a tile beside a gap, or use arrow keys / WASD"
+          text="Tap or click a tile beside a gap, or use arrow keys / WASD"
           style={{ ...TEXT_STYLE, fontSize: 17, color: COLOR.MUTED }}
           originX={0.5}
           originY={0}
@@ -162,7 +162,7 @@ export function Hud({
       >
         {[
           { label: 'Hint (H)', active: false, onPress: onHint, x: -105 },
-          { label: 'Shuffle', active: false, onPress: onNewGame, x: -10 },
+          { label: 'Shuffle', active: false, onPress: onNewGame, x: -9 },
           { label: 'New Game', active: false, onPress: onNewImage, x: 99 },
         ].map((item) => (
           <Button

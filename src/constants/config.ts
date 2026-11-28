@@ -5,7 +5,8 @@ export type Difficulty = (typeof DIFFICULTIES)[number];
 export const DEFAULT_DIFFICULTY: Difficulty = 3;
 
 export const PUZZLE = {
-  IMAGE_SIZE: 1024,
+  IMAGE_SIZE_DESKTOP: 1024,
+  IMAGE_SIZE_MOBILE: 512,
   GAP: 4,
   TWEEN_DURATION: 120, // ms
   SHUFFLE_MOVES_PER_CELL: 50,
@@ -17,13 +18,16 @@ export const HINT = {
 } as const;
 
 export const LAYOUT = {
-  WIDTH: 800,
-  HEIGHT: 600,
+  // 9:16
+  WIDTH: 540,
+  HEIGHT: 960,
+
   BOARD: {
-    X: 160,
-    Y: 84,
+    X: 30,
+    Y: 240,
     SIZE: 480,
   },
+
   HUD: {
     PADDING: 24,
   },
