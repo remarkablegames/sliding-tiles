@@ -32,7 +32,7 @@ export function IconButton({
       text={children}
       style={{
         fontFamily: FONT_FAMILY,
-        fontSize: 20,
+        fontSize: 24,
         color: colors.TEXT,
       }}
       input={{ useHandCursor: true }}
