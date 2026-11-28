@@ -1,12 +1,7 @@
 import Phaser from 'phaser';
 
-import {
-  type Difficulty,
-  HINT,
-  LAYOUT,
-  PUZZLE,
-  type Theme,
-} from '../constants';
+import { HINT, LAYOUT, PUZZLE } from '../constants';
+import type { Difficulty, Theme } from '../types';
 import { getColors } from '../utils/theme';
 import { Tile } from './Tile';
 

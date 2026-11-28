@@ -1,6 +1,6 @@
-export const DIFFICULTIES = [3, 4, 5] as const;
+import type { ColorMap, Difficulty } from '../types';
 
-export type Difficulty = (typeof DIFFICULTIES)[number];
+export const DIFFICULTIES = [3, 4, 5] as const;
 
 export const DEFAULT_DIFFICULTY: Difficulty = 3;
 
@@ -35,22 +35,6 @@ export const LAYOUT = {
 
 export const FONT_FAMILY = '"Lucida Grande", Helvetica, Arial, sans-serif';
 
-export interface ColorMap {
-  BACKGROUND: string;
-  BOARD: number;
-  BOARD_BORDER: number;
-  PANEL: number;
-  PANEL_BORDER: number;
-  TEXT: string;
-  MUTED: string;
-  ACCENT: string;
-  BUTTON_BG: string;
-  BUTTON_ACTIVE_TEXT: string;
-  BUTTON_HOVER_BG: string;
-  BUTTON_HOVER_TEXT: string;
-  OVERLAY: number;
-}
-
 export const COLOR_DARK: ColorMap = {
   BACKGROUND: '#0b1220',
   BOARD: 0x111827,
@@ -82,5 +66,3 @@ export const COLOR_LIGHT: ColorMap = {
   BUTTON_HOVER_TEXT: '#0f172a',
   OVERLAY: 0x000000,
 } as const;
-
-export type Theme = 'dark' | 'light';

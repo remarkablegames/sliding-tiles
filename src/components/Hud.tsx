@@ -1,12 +1,8 @@
 import { Container, Fragment, Text, useState } from 'phaser-jsx';
 import type { Dispatch, SetStateAction } from 'react';
 
-import {
-  DEFAULT_DIFFICULTY,
-  DIFFICULTIES,
-  type Difficulty,
-  FONT_FAMILY,
-} from '../constants';
+import { DEFAULT_DIFFICULTY, DIFFICULTIES, FONT_FAMILY } from '../constants';
+import type { Difficulty } from '../types';
 import { type BestScore, formatTime, getColors, hasTouch } from '../utils';
 import { Button } from './Button';
 

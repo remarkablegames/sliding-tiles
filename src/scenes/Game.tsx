@@ -10,14 +10,9 @@ import {
   WinOverlay,
   type WinOverlayHandle,
 } from '../components';
-import {
-  DEFAULT_DIFFICULTY,
-  type Difficulty,
-  KEY,
-  LAYOUT,
-  type Theme,
-} from '../constants';
+import { DEFAULT_DIFFICULTY, KEY, LAYOUT } from '../constants';
 import { PuzzleBoard } from '../gameobjects';
+import type { Difficulty, Theme } from '../types';
 import {
   type BestScore,
   type BestScores,

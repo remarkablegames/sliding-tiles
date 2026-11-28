@@ -1,4 +1,4 @@
-import { type Theme } from '../constants';
+import type { Theme } from '../types';
 import { IconButton } from './IconButton';
 
 interface ThemeToggleProps {

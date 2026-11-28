@@ -1,4 +1,5 @@
-import { DIFFICULTIES, type Difficulty } from '../constants';
+import { DIFFICULTIES } from '../constants';
+import type { Difficulty } from '../types';
 
 export const STORAGE_KEY = 'org.remarkablegames.sliding-tiles';
 

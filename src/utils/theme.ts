@@ -1,7 +1,6 @@
-import { COLOR_DARK, COLOR_LIGHT, type ColorMap } from '../constants';
+import { COLOR_DARK, COLOR_LIGHT } from '../constants';
+import type { ColorMap, Theme } from '../types';
 import { STORAGE_KEY } from './storage';
-
-export type Theme = 'dark' | 'light';
 
 function readStoredTheme(): Theme | null {
   try {
