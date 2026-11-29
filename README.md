@@ -21,6 +21,8 @@ Or download for desktop:
 - [macOS](https://github.com/remarkablegames/sliding-tiles/releases/latest/download/macos.zip)
 - [Linux](https://github.com/remarkablegames/sliding-tiles/releases/latest/download/linux.zip)
 
+Read the [blog post](https://remarkablegames.org/posts/sliding-tiles/).
+
 ## How to Play
 
 - Choose a 3×3, 4×4, or 5×5 board
