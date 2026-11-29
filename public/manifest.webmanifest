@@ -1,7 +1,7 @@
 {
   "name": "Sliding Tiles",
   "short_name": "Sliding Tiles",
-  "description": "🧩 Slide the tiles and solve the puzzle.",
+  "description": "🧩 Slide the tiles and solve the photo puzzle. Pick a board size, race the clock, and aim for the fewest moves.",
   "start_url": "./",
   "display": "standalone",
   "background_color": "#0b1220",

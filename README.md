@@ -7,7 +7,7 @@
 [![release](https://img.shields.io/github/v/release/remarkablegames/sliding-tiles)](https://github.com/remarkablegames/sliding-tiles/releases)
 [![build](https://github.com/remarkablegames/sliding-tiles/actions/workflows/build.yml/badge.svg)](https://github.com/remarkablegames/sliding-tiles/actions/workflows/build.yml)
 
-🧩 Slide the tiles and solve the puzzle.
+🧩 Slide the tiles and solve the photo puzzle. Pick a board size, race the clock, and aim for the fewest moves.
 
 Play in your browser:
 
@@ -21,15 +21,27 @@ Or download for desktop:
 
 ## How to Play
 
-- Choose a 3×3, 4×4, or 5×5 board.
-- Tap or click a tile beside the gap, or use arrow keys / WASD to slide tiles.
-- Press **Hint** (or `H`) to peek at the finished photo.
-- Solve the photo in the fastest time. Best times are saved in your browser.
+- Choose a 3×3, 4×4, or 5×5 board
+- Tap or click a tile beside the gap, or use arrow keys / WASD to slide tiles
+- Press **Hint** (or `H`) to peek at the finished photo
+- Solve the photo in the fastest time and with the fewest moves
+
+## Features
+
+- 🧩 Three board sizes: 3×3, 4×4, and 5×5
+- 🎯 Slide tiles by tapping, clicking, or using arrow keys / WASD
+- 💡 Hint button (press `H`) to peek at the finished photo
+- ⏱️ Timer and move counter for every run
+- 🏆 Best time and moves per board size are saved in your browser
+- 🖼️ New random photo puzzle each game (from Lorem Picsum)
+- 🌓 Dark and light mode (defaults to your system preference)
+- 🔊 Sound effects with mute button
+- 💾 Fallback puzzle when offline or image fails to load
 
 ## Credits
 
-- Photos from [Lorem Picsum](https://picsum.photos/).
-- Sound effects from [websfx](https://github.com/remarkablemark/websfx).
+- Photos from [Lorem Picsum](https://picsum.photos/)
+- Sound effects from [websfx](https://github.com/remarkablemark/websfx)
 
 ## Prerequisites
 
