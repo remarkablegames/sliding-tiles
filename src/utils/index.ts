@@ -1,5 +1,5 @@
 export * from './format';
-export * from './picsum';
+export * from './puzzle';
 export * from './screen';
 export * from './searchParams';
 export * from './sound';

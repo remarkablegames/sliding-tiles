@@ -2,6 +2,7 @@ import Phaser from 'phaser';
 
 import { FONT_FAMILY, KEY } from '../constants';
 import {
+  createFallbackTexture,
   createSeed,
   getPicsumUrl,
   getPuzzleTextureKey,
@@ -30,8 +31,20 @@ export class Boot extends Phaser.Scene {
       .setOrigin(0.5);
 
     const seed = createSeed();
+    const textureKey = getPuzzleTextureKey(seed);
     this.registry.set(KEY.DATA.SEED, seed);
-    this.load.image(getPuzzleTextureKey(seed), getPicsumUrl(seed));
+
+    if (!navigator.onLine) {
+      createFallbackTexture(this, textureKey);
+      this.registry.set(KEY.DATA.IS_FALLBACK, true);
+    } else {
+      this.load.once(Phaser.Loader.Events.FILE_LOAD_ERROR, () => {
+        createFallbackTexture(this, textureKey);
+        this.registry.set(KEY.DATA.IS_FALLBACK, true);
+      });
+
+      this.load.image(textureKey, getPicsumUrl(seed));
+    }
   }
 
   create() {

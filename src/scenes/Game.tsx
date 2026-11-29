@@ -17,6 +17,7 @@ import {
   type BestScore,
   type BestScores,
   configureSound,
+  createFallbackTexture,
   createSeed,
   getColors,
   getPicsumUrl,
@@ -114,6 +115,7 @@ export class Game extends Phaser.Scene {
   private seed = '';
   private textureKey = '';
   private theme: Theme = 'dark';
+  private isFallback = false;
   private loading = false;
 
   constructor() {
@@ -136,6 +138,7 @@ export class Game extends Phaser.Scene {
         ? storedSeed
         : createSeed();
     this.textureKey = getPuzzleTextureKey(this.seed);
+    this.isFallback = this.registry.get(KEY.DATA.IS_FALLBACK) === true;
 
     const theme = loadTheme();
     this.theme = theme;
@@ -229,6 +232,7 @@ export class Game extends Phaser.Scene {
       this.handleMove,
       this.handleSolve,
       this.theme,
+      this.isFallback,
     );
 
     this.hud.setStatus('');
@@ -315,8 +319,9 @@ export class Game extends Phaser.Scene {
     }
 
     if (!this.textures.exists(this.textureKey)) {
-      this.hud.setStatus("⚠️ Couldn't load a puzzle. Try again.");
-      return;
+      createFallbackTexture(this, this.textureKey);
+      this.isFallback = true;
+      this.registry.set(KEY.DATA.IS_FALLBACK, true);
     }
 
     this.hud.setStatus('');
@@ -341,8 +346,33 @@ export class Game extends Phaser.Scene {
     this.hud.setBest(this.bestScores[size] ?? null);
 
     if (!this.textures.exists(this.textureKey)) {
-      this.hud.setStatus("⚠️ Couldn't load a puzzle. Try again.");
-      return;
+      createFallbackTexture(this, this.textureKey);
+      this.isFallback = true;
+      this.registry.set(KEY.DATA.IS_FALLBACK, true);
+    }
+
+    this.createBoard();
+  }
+
+  private finalizeNewImage(
+    seed: string,
+    textureKey: string,
+    previousTextureKey: string,
+  ): void {
+    this.loading = false;
+    this.seed = seed;
+    this.textureKey = textureKey;
+    this.registry.set(KEY.DATA.SEED, seed);
+    this.registry.set(KEY.DATA.IS_FALLBACK, this.isFallback);
+
+    this.board?.destroy();
+    this.board = undefined;
+
+    if (
+      this.textures.exists(previousTextureKey) &&
+      previousTextureKey !== textureKey
+    ) {
+      this.textures.remove(previousTextureKey);
     }
 
     this.createBoard();
@@ -370,44 +400,43 @@ export class Game extends Phaser.Scene {
     const textureKey = getPuzzleTextureKey(seed);
     const previousTextureKey = this.textureKey;
 
+    const resumeTimer = (): void => {
+      if (wasTimerRunning && this.startedAt !== null) {
+        this.startedAt += this.time.now - pausedAt;
+
+        if (this.timerEvent) {
+          this.timerEvent.paused = false;
+        }
+      }
+    };
+
+    const finalize = (fallback: boolean): void => {
+      this.isFallback = fallback;
+      resumeTimer();
+      this.finalizeNewImage(seed, textureKey, previousTextureKey);
+    };
+
+    if (!navigator.onLine) {
+      createFallbackTexture(this, textureKey);
+      finalize(true);
+      return;
+    }
+
     this.load.once(Phaser.Loader.Events.COMPLETE, () => {
       this.loading = false;
 
       if (!this.textures.exists(textureKey)) {
-        if (this.board?.isSolved()) {
-          this.startNewGame();
-        } else {
-          this.board?.setLocked(false);
-
-          if (wasTimerRunning && this.startedAt !== null) {
-            this.startedAt += this.time.now - pausedAt;
-
-            if (this.timerEvent) {
-              this.timerEvent.paused = false;
-            }
-          }
-        }
-
-        this.hud.setStatus("⚠️ Couldn't load a puzzle. Try again.");
-
+        createFallbackTexture(this, textureKey);
+        finalize(true);
         return;
       }
 
-      this.seed = seed;
-      this.textureKey = textureKey;
-      this.registry.set(KEY.DATA.SEED, seed);
+      finalize(false);
+    });
 
-      this.board?.destroy();
-      this.board = undefined;
-
-      if (
-        this.textures.exists(previousTextureKey) &&
-        previousTextureKey !== textureKey
-      ) {
-        this.textures.remove(previousTextureKey);
-      }
-
-      this.createBoard();
+    this.load.once(Phaser.Loader.Events.FILE_LOAD_ERROR, () => {
+      createFallbackTexture(this, textureKey);
+      finalize(true);
     });
 
     this.load.image(textureKey, getPicsumUrl(seed));

@@ -9,4 +9,5 @@ export const SCENE = {
 
 export const DATA = {
   SEED: 'Seed',
+  IS_FALLBACK: 'IsFallback',
 } as const;

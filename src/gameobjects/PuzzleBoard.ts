@@ -31,6 +31,7 @@ export class PuzzleBoard {
   private readonly keyBindings: KeyBinding[] = [];
   private readonly cellSize: number;
   private readonly tileSize: number;
+  private readonly isFallback: boolean;
   private boardX: number;
   private boardY: number;
   private readonly blankValue: number;
@@ -48,6 +49,7 @@ export class PuzzleBoard {
     onMove: () => void,
     onSolve: () => void,
     theme: Theme,
+    isFallback = false,
   ) {
     this.scene = scene;
     this.size = size;
@@ -55,6 +57,7 @@ export class PuzzleBoard {
     this.onMove = onMove;
     this.onSolve = onSolve;
     this.colors = getColors(theme);
+    this.isFallback = isFallback;
     this.blankValue = size * size - 1;
     this.cellSize = LAYOUT.BOARD.SIZE / size;
     this.tileSize = this.cellSize - PUZZLE.GAP;
@@ -92,9 +95,15 @@ export class PuzzleBoard {
       textureKey,
       this.getFrameName(this.blankValue),
       this.blankValue,
+      this.isFallback,
     );
     this.missingTile.setDisplaySize(this.tileSize, this.tileSize);
     this.missingTile.setVisible(false);
+    this.missingTile.setNumberVisible(false);
+
+    if (this.isFallback) {
+      this.missingTile.layoutNumber();
+    }
 
     this.blankIndex = this.blankValue;
     this.createKeyboardInput();
@@ -219,9 +228,15 @@ export class PuzzleBoard {
         this.textureKey,
         this.getFrameName(index),
         index,
+        this.isFallback,
       );
 
       tile.setDisplaySize(this.tileSize, this.tileSize);
+
+      if (this.isFallback) {
+        tile.layoutNumber();
+      }
+
       tile.setInteractive({ useHandCursor: true });
       tile.on(Phaser.Input.Events.POINTER_DOWN, () => {
         const currentIndex = this.cells.indexOf(tile);
@@ -259,6 +274,10 @@ export class PuzzleBoard {
 
       const position = this.getCellPosition(index);
       tile.setPosition(position.x, position.y);
+
+      if (this.isFallback) {
+        tile.updateNumberPosition();
+      }
     });
   }
 
@@ -408,6 +427,11 @@ export class PuzzleBoard {
       y: target.y,
       duration: PUZZLE.TWEEN_DURATION,
       ease: 'Cubic.easeOut',
+      onUpdate: () => {
+        if (this.isFallback) {
+          tile.updateNumberPosition();
+        }
+      },
       onComplete: () => {
         this.animating = false;
 
@@ -439,6 +463,10 @@ export class PuzzleBoard {
       .setPosition(position.x, position.y)
       .setVisible(true)
       .setAlpha(0);
+
+    if (this.isFallback) {
+      this.missingTile.setNumberVisible(true);
+    }
 
     this.scene.tweens.add({
       targets: this.missingTile,
