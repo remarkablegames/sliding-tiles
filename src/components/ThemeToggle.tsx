@@ -19,7 +19,7 @@ export function ThemeToggle({ width, theme, onThemeChange }: ThemeToggleProps) {
         onThemeChange(next);
       }}
     >
-      {theme === 'dark' ? '☀️' : '🌙'}
+      {theme === 'dark' ? '🌙' : '☀️'}
     </IconButton>
   );
 }
