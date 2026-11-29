@@ -1,6 +1,6 @@
 import Phaser from 'phaser';
 import { Fragment, render, useState } from 'phaser-jsx';
-import { click, open, select, success } from 'websfx';
+import { open, select, success } from 'websfx';
 
 import {
   Hud,
@@ -164,7 +164,6 @@ export class Game extends Phaser.Scene {
           this.changeDifficulty(size);
         }}
         onHint={() => {
-          click();
           this.board?.toggleHint();
         }}
         onPlayAgain={() => {

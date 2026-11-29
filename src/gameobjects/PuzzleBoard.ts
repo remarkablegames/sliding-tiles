@@ -1,4 +1,5 @@
 import Phaser from 'phaser';
+import { click } from 'websfx';
 
 import { HINT, LAYOUT, PUZZLE } from '../constants';
 import type { Difficulty, Theme } from '../types';
@@ -139,6 +140,8 @@ export class PuzzleBoard {
     if (this.locked) {
       return;
     }
+
+    click();
 
     if (this.hintVisible) {
       this.hideHint();
