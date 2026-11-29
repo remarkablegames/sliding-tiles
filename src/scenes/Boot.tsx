@@ -1,6 +1,8 @@
 import Phaser from 'phaser';
+import { render } from 'phaser-jsx';
 
-import { FONT_FAMILY, KEY } from '../constants';
+import { LoadingText } from '../components';
+import { KEY } from '../constants';
 import {
   createFallbackTexture,
   createSeed,
@@ -8,7 +10,6 @@ import {
   getPuzzleTextureKey,
   isMobile,
 } from '../utils';
-import { getColors } from '../utils/theme';
 
 export class Boot extends Phaser.Scene {
   constructor() {
@@ -16,19 +17,12 @@ export class Boot extends Phaser.Scene {
   }
 
   preload() {
-    this.add
-      .text(
-        this.scale.width / 2,
-        this.scale.height / 2,
-        '🧩 Loading puzzle...',
-        {
-          fontFamily: FONT_FAMILY,
-          fontSize: 24,
-          color: getColors().MUTED,
-          padding: { bottom: 4 },
-        },
-      )
-      .setOrigin(0.5);
+    render(
+      <LoadingText x={this.scale.width / 2} y={this.scale.height / 2}>
+        🧩 Loading puzzle
+      </LoadingText>,
+      this,
+    );
 
     const seed = createSeed();
     const textureKey = getPuzzleTextureKey(seed);
