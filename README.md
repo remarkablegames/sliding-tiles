@@ -11,6 +11,8 @@
 
 Play in your browser:
 
+- [Wavedash](https://wavedash.com/games/sliding-tiles)
+- [itch.io](https://remarkablegames.itch.io/sliding-tiles)
 - [remarkablegames](https://remarkablegames.org/sliding-tiles/)
 
 Or download for desktop:
